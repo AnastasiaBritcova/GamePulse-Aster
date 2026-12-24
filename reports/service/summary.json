@@ -1,0 +1,79 @@
+{
+  "runtime": "Darwin arm64 · Python 3.12.16",
+  "server": "uvicorn loopback",
+  "phases": [
+    {
+      "phase": "release",
+      "release": "v2.0",
+      "registry": "GamePulse-D1-retention",
+      "model_version": 3,
+      "run_id": "e1a75dc907d94b47ab205ed13aedb4e8",
+      "model_id": "m-32dd320c0948422ea99b0a90fbf251a0",
+      "sha256": "7911ae158dc3d8acb48e1996e54d7f983923d446ebd1785e722a88d33f0940dd",
+      "app_version": "v2.0",
+      "health": "ok",
+      "case": "case02",
+      "request_id": "889dd00df6624205b188c2675a561819",
+      "p_d1": 0.6912339444441269
+    },
+    {
+      "phase": "rollback",
+      "release": "v2.0",
+      "registry": "GamePulse-D1-retention",
+      "model_version": 2,
+      "run_id": "e3fc700c25884edaba4adc4448e90b01",
+      "model_id": "m-a8831610e0614b069cab72b2913fcb48",
+      "sha256": "ed6927981d138899da28fc3b8b6c6147913553440ce63aefa1282c898ae96e9c",
+      "app_version": "v2.0",
+      "health": "ok",
+      "case": "case02",
+      "request_id": "470b021ca69343dbad35929663e00ffe",
+      "p_d1": 0.6912339444441269
+    },
+    {
+      "phase": "restore",
+      "release": "v2.0",
+      "registry": "GamePulse-D1-retention",
+      "model_version": 3,
+      "run_id": "e1a75dc907d94b47ab205ed13aedb4e8",
+      "model_id": "m-32dd320c0948422ea99b0a90fbf251a0",
+      "sha256": "7911ae158dc3d8acb48e1996e54d7f983923d446ebd1785e722a88d33f0940dd",
+      "app_version": "v2.0",
+      "health": "ok",
+      "case": "case02",
+      "request_id": "bf18803b568f45c59b505d1798a509db",
+      "p_d1": 0.6912339444441269
+    }
+  ],
+  "monitoring": {
+    "requests": 50,
+    "status": {
+      "200": 43,
+      "422": 4,
+      "400": 1,
+      "413": 1,
+      "415": 1
+    },
+    "expected_4xx": 7,
+    "server_errors": 0,
+    "successful_predictions": 37,
+    "latency_ms": {
+      "p50": 0.692,
+      "p95": 13.667,
+      "p100": 15.227
+    },
+    "inference_ms": {
+      "p50": 0.479,
+      "p95": 12.823,
+      "p100": 14.238
+    },
+    "input_bytes": {
+      "p50": 224,
+      "p95": 224,
+      "p100": 224
+    },
+    "max_input_bytes": 1024,
+    "threads_blas": 1,
+    "workers": 1
+  }
+}

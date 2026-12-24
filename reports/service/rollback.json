@@ -1,0 +1,28 @@
+{
+  "registry": "Temporary MLflow SQLite",
+  "scope": "publish after approval, pre-registered local snapshots, simulated prediction fault",
+  "rollback": {
+    "snapshot_before": 2,
+    "snapshot_during": 3,
+    "snapshot_after": 2,
+    "case": "case02",
+    "expected_p_d1": 0.6912339444441269,
+    "candidate_p_d1": 0.6912339444441269,
+    "injected_p_d1": 0.0,
+    "restored_p_d1": 0.6912339444441269,
+    "release_json_created": false,
+    "passed": true
+  },
+  "first_release": {
+    "snapshot_before": null,
+    "snapshot_during": 3,
+    "snapshot_after": null,
+    "case": "case02",
+    "expected_p_d1": 0.6912339444441269,
+    "candidate_p_d1": 0.6912339444441269,
+    "injected_p_d1": 0.0,
+    "restored_p_d1": null,
+    "release_json_created": false,
+    "passed": true
+  }
+}

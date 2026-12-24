@@ -1,0 +1,33 @@
+{
+  "llm_sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+  "cases_sha256": "c2f4b27279ca3090d7074206e87606d790957130bf64662e30317b3c198230da",
+  "repeats": 3,
+  "cases": 24,
+  "single": {
+    "runs": 72,
+    "passed": 48,
+    "rate": 0.6667,
+    "mean_tokens": 169,
+    "median_ms": 76.59,
+    "mean_ms": 66.87,
+    "failures": {
+      "d7_growth": 3,
+      "d7_text": 3,
+      "d7_latin": 3,
+      "d3_investigate": 3,
+      "d3_alias": 3,
+      "d7_week": 3,
+      "d7_short": 3,
+      "first_day": 3
+    }
+  },
+  "agent": {
+    "runs": 72,
+    "passed": 72,
+    "rate": 1.0,
+    "mean_tokens": 261.4,
+    "median_ms": 99.3,
+    "mean_ms": 401.75,
+    "failures": {}
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "protocol": "v2",
+  "eval_sha256": "66c63b296fcefcbad363acdedcf935df1cbd81dcb1e17592d4af149fb9c502f9",
+  "protocol_sha256": "9f8ad06c646226f25f0c81bccf8aeee0b9815300ba9001521c6f9b5a3285f6ed",
+  "code_sha256": "a042b4c1a0a81feea9126e9d6ac9455eb555f4f3de5b4adf2a2ed72adca01472",
+  "git_ref": "refs/tags/v2.0.0",
+  "data_sha256": "0fc5cb96a2daff39e6b29a94a0acacabea79f610525aeabd5cba8761b8733c84",
+  "seed": 42,
+  "python": "3.12.16",
+  "packages": {
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "skops": "0.16.0",
+    "mlflow": "3.18.2"
+  },
+  "split_sizes": {
+    "train": 6623,
+    "validation": 1534,
+    "test": 1147,
+    "predict": 130,
+    "early": 109,
+    "gap": 457
+  },
+  "constant_probability": 0.389249584780311,
+  "models": {
+    "A": {
+      "brier": 0.20856066411289578,
+      "constant_brier": 0.22963254646657513,
+      "roc_auc": 0.6924562510587049,
+      "mean_probability": 0.3904016994752531,
+      "observed_d1": 0.35267275097783574,
+      "n": 1534,
+      "checks_passed": 12,
+      "run_id": "6873240b07d1454883af2d13627eb4fd",
+      "model_uri": "models:/m-39ab7e9c82cb41a88d3389ab00e58549",
+      "features": [
+        "sessions_24h",
+        "play_seconds_24h",
+        "first_session_seconds",
+        "inactive_seconds"
+      ]
+    },
+    "B": {
+      "brier": 0.1885084062412159,
+      "constant_brier": 0.22963254646657513,
+      "roc_auc": 0.7421655842282298,
+      "mean_probability": 0.3760086035414179,
+      "observed_d1": 0.35267275097783574,
+      "n": 1534,
+      "checks_passed": 12,
+      "run_id": "e3fc700c25884edaba4adc4448e90b01",
+      "model_uri": "models:/m-a8831610e0614b069cab72b2913fcb48",
+      "features": [
+        "sessions_24h",
+        "play_seconds_24h",
+        "first_session_seconds",
+        "inactive_seconds",
+        "levels_completed",
+        "losses",
+        "unfinished_attempts",
+        "hints_used",
+        "invited_by_friend",
+        "bought_moves"
+      ]
+    }
+  },
+  "baseline": {
+    "brier": 0.22963254646657513,
+    "constant_brier": 0.22963254646657513,
+    "roc_auc": 0.5,
+    "mean_probability": 0.38924958478031096,
+    "observed_d1": 0.35267275097783574,
+    "n": 1534,
+    "run_id": "16d05d0f5a2d4c978555097445f51ce9"
+  },
+  "selected": "B",
+  "brier_limit": 0.22963254646657513
+}

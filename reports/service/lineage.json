@@ -1,0 +1,57 @@
+{
+  "passed": true,
+  "training_git_ref": "refs/tags/v2.0.0",
+  "data_sha256": "0fc5cb96a2daff39e6b29a94a0acacabea79f610525aeabd5cba8761b8733c84",
+  "eval_sha256": "66c63b296fcefcbad363acdedcf935df1cbd81dcb1e17592d4af149fb9c502f9",
+  "features": [
+    "sessions_24h",
+    "play_seconds_24h",
+    "first_session_seconds",
+    "inactive_seconds",
+    "levels_completed",
+    "losses",
+    "unfinished_attempts",
+    "hints_used",
+    "invited_by_friend",
+    "bought_moves"
+  ],
+  "brier": 0.18164511128615546,
+  "phases": [
+    {
+      "batch": "af_2350492e789e",
+      "phase": "release",
+      "release": "v2.0",
+      "registry": "GamePulse-D1-retention",
+      "model_version": 3,
+      "run_id": "e1a75dc907d94b47ab205ed13aedb4e8",
+      "model_id": "m-32dd320c0948422ea99b0a90fbf251a0",
+      "sha256": "7911ae158dc3d8acb48e1996e54d7f983923d446ebd1785e722a88d33f0940dd",
+      "request_id": "889dd00df6624205b188c2675a561819",
+      "p_d1": 0.6912339444441269
+    },
+    {
+      "batch": "af_0e4d2cf2486b",
+      "phase": "rollback",
+      "release": "v2.0",
+      "registry": "GamePulse-D1-retention",
+      "model_version": 2,
+      "run_id": "e3fc700c25884edaba4adc4448e90b01",
+      "model_id": "m-a8831610e0614b069cab72b2913fcb48",
+      "sha256": "ed6927981d138899da28fc3b8b6c6147913553440ce63aefa1282c898ae96e9c",
+      "request_id": "470b021ca69343dbad35929663e00ffe",
+      "p_d1": 0.6912339444441269
+    },
+    {
+      "batch": "af_2350492e789e",
+      "phase": "restore",
+      "release": "v2.0",
+      "registry": "GamePulse-D1-retention",
+      "model_version": 3,
+      "run_id": "e1a75dc907d94b47ab205ed13aedb4e8",
+      "model_id": "m-32dd320c0948422ea99b0a90fbf251a0",
+      "sha256": "7911ae158dc3d8acb48e1996e54d7f983923d446ebd1785e722a88d33f0940dd",
+      "request_id": "bf18803b568f45c59b505d1798a509db",
+      "p_d1": 0.6912339444441269
+    }
+  ]
+}

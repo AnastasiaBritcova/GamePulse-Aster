@@ -1,0 +1,118 @@
+#monitorOpen { gap: 7px; font-size: 14px; color: #e1eaf8 }
+#monitorOpen:hover, #monitorOpen .icon { color: var(--gold) }
+body:has(#monitor[open]) { overflow: hidden }
+#monitor {
+  width: min(544px, 95vw); max-width: 95vw; max-height: 94dvh; padding: 0;
+  border: 1px solid #917d5c; color: var(--ink); border-radius: 22px;
+  background: radial-gradient(ellipse at 88% 0%, #243854, transparent 62%), #101b33;
+  box-shadow: 0 20px 90px #010619bd; overscroll-behavior: contain;
+  --signal: #95e6ca; font-variant-numeric: tabular-nums;
+}
+#monitor[data-state="alert"] { --signal: #ffad91 }
+#monitor::backdrop { background: #030918bf; backdrop-filter: blur(6px) }
+.monitor-sheet { padding: 26px 32px 22px; font-size: 15px }
+.monitor-heading, .traffic-header, .monitor-verdict {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+}
+#monitorTitle { font: 32px/1.15 var(--serif); color: #ffedc6; outline: none }
+#monitorTitle .icon { width: 31px; height: 31px }
+#monitorClose, #monitorRefresh {
+  border-radius: 50%; color: var(--mist); background: #101a2f88; border: 1px solid #879bbe65;
+  width: 36px; height: 36px; flex: none;
+}
+#monitorClose:hover, #monitorRefresh:enabled:hover { background: #2b405e; color: white }
+#monitorRefresh .icon { width: 18px; height: 18px }
+#monitorLoading { margin-block: 28px; color: var(--mist) }
+.monitor-tabs {
+  display: flex; border-bottom: 1px solid #43526d; gap: clamp(22px, 5vw, 40px);
+  margin: 16px 0 0;
+}
+.monitor-tabs button {
+  font-size: 15px; line-height: 1.2; font-weight: 550; color: var(--mist); min-height: 46px;
+  border-bottom: 2px solid transparent; margin-bottom: -1px;
+}
+.monitor-tabs button:hover { color: var(--ink) }
+.monitor-tabs [aria-selected="true"] { color: var(--gold); border-color: currentColor }
+#trafficWarning { color: #ffad91; margin-left: 4px }
+#monitor [role="tabpanel"] { padding-top: 26px; min-height: 330px }
+#monitor h3 { font-size: 20px; line-height: 1.25; margin: 0; font-weight: 600; letter-spacing: -.02em }
+.monitor-verdict { justify-content: start }
+.monitor-verdict img { border-radius: 50%; border: 1px solid #cba967; flex: none }
+#scenarioTitle, #currentBrier { color: var(--signal) }
+#windowLabel, #trafficTime, .monitor-caption, #monitor details p {
+  font-size: 14px; color: var(--mist); line-height: 1.5; text-wrap: pretty;
+}
+#windowLabel, #trafficTime { margin-top: 3px }
+.quality-values { display: flex; justify-content: space-between; margin: 25px 0 8px; gap: 8px }
+.quality-values dt, .monitor-rows dt { font-size: 14px; color: #c8d6ec }
+.quality-values dd { font-size: 32px; font-weight: 550; line-height: 1.3; margin: 0; letter-spacing: -.02em }
+.quality-values div:last-child { text-align: right; color: var(--gold) }
+.monitor-track { height: 8px; background: #344664; border-radius: 8px; position: relative }
+#monitorFill {
+  height: 100%; background: linear-gradient(90deg, #6991db, var(--signal));
+  border-radius: inherit; transition: width .45s ease;
+}
+#monitorMarker {
+  position: absolute; width: 3px; border-radius: 3px; height: 20px; top: -6px;
+  background: var(--gold); box-shadow: 0 0 8px #fdcb6782;
+}
+#scenarioNote { margin-top: 18px; line-height: 1.45; text-wrap: pretty; color: #dbe5f8 }
+#monitorStep { min-height: 46px; margin-top: 22px; font-size: 15px }
+#monitor details { margin-top: 19px; padding-top: 12px }
+#monitor summary { min-height: 26px; font-size: 14px; justify-content: space-between }
+#monitor details p { margin-top: 12px }
+.monitor-status { display: flex; align-items: center; gap: 9px; color: #95e6ca }
+.monitor-status.warning { color: #ffad91 }
+.monitor-status::before {
+  content: ""; width: 8px; height: 8px; border-radius: 50%;
+  background: currentColor; box-shadow: 0 0 10px currentColor;
+}
+.monitor-rows { margin: 15px 0 18px }
+.monitor-rows div { display: flex; align-items: baseline; gap: 14px; justify-content: space-between; padding: 12px 0 }
+.monitor-rows div + div { border-top: 1px solid #394e6c99 }
+.monitor-rows dd { font-size: 18px; font-weight: 550; line-height: 1.32; margin: 0; white-space: nowrap }
+.monitor-ids { margin: 8px 0 0; font-size: 13px; color: var(--mist) }
+.monitor-ids dt { margin-top: 14px }
+.monitor-ids dd { font: 13px/1.5 ui-monospace, monospace; color: var(--ink); margin: 4px 0 0; overflow-wrap: anywhere }
+@media (max-width: 1020px) {
+  .nav .long { display: none }
+}
+@media (max-width: 855px) {
+  .nav .version .release { display: none }
+}
+@media (max-width: 700px) {
+  .nav .version { display: none }
+}
+@media (max-width: 540px) {
+  .monitor-sheet { padding: 21px 19px 17px }
+  #monitorTitle { font-size: 27px }
+  #monitorTitle .icon { width: 26px; height: 26px }
+  .monitor-tabs { margin-top: 10px; gap: 10px; justify-content: space-between }
+  .monitor-tabs button { font-size: 14px }
+  #monitor [role="tabpanel"] { padding-top: 22px; min-height: 0 }
+  #monitor h3 { font-size: 18px }
+  .monitor-verdict { gap: 11px }
+  .monitor-verdict img { width: 46px; height: 46px }
+  #windowLabel, #trafficTime, .monitor-caption, #monitor details p { font-size: 13px }
+  .quality-values { margin-top: 20px }
+  .quality-values dd { font-size: 28px }
+  #monitorStep { font-size: 14px }
+  #scenarioNote { font-size: 14px }
+}
+@media (max-width: 460px) {
+  #monitorOpen span { display: none }
+  #monitorOpen { width: 30px; height: 34px; flex: none }
+  .nav .docs { padding-left: 0; border: 0 }
+}
+@media (max-width: 365px) {
+  .nav .brand .icon { width: 24px; margin-right: 4px }
+  .nav { gap: 5px }
+  .nav .brand { font-size: 15px }
+  #monitorOpen { width: 26px }
+  .monitor-sheet { padding: 17px 14px }
+  .monitor-tabs button { font-size: 13px }
+  #monitorTitle { font-size: 23px }
+  .monitor-verdict img { width: 39px; height: 39px }
+  .quality-values dt, .monitor-rows dt { font-size: 13px }
+  .monitor-rows dd { font-size: 16px }
+}

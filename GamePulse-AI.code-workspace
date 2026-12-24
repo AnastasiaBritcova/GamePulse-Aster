@@ -1,0 +1,6 @@
+{
+    "folders": [{ "path": "." }],
+    "extensions": {
+        "recommendations": ["ms-python.python", "ms-python.debugpy", "ms-toolsai.jupyter"]
+    }
+}

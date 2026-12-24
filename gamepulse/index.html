@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080f20">
+  <title>Мастерская света · GamePulse AI</title>
+  <link rel="preload" href="/static/workshop.webp" as="image">
+  <link rel="stylesheet" href="/static/workshop.css">
+  <link rel="stylesheet" href="/static/light-game.css">
+  <link rel="stylesheet" href="/static/monitoring.css">
+  <script defer src="/static/workshop.js"></script>
+  <link rel="stylesheet" href="/static/aster.css">
+  <script defer src="/static/aster.js"></script>
+  <script defer src="/static/monitoring.js"></script>
+  <script defer src="/static/light-game.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0C13.6 9 15 10.4 24 12 15 13.6 13.6 15 12 24 10.4 15 9 13.6 0 12 9 10.4 10.4 9 12 0Z"/></symbol>
+    <symbol id="orbit" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="17" stroke-width="1.3"/>
+      <path d="M24 1 35 24 24 47 13 24Z" stroke-width="1.6"/>
+      <path fill="currentColor" stroke="none" d="M24 7 27.6 20.4 42 24 27.6 27.6 24 41 20.4 27.6 6 24 20.4 20.4Z"/>
+      <path fill="#10172a" stroke="none" d="m24 17 3 7-3 7-3-7Z"/>
+      <path d="M8 8l4 4m24 24 4 4M8 40l4-4m24-24 4-4" stroke-width="1.2"/>
+    </symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="tune" viewBox="0 0 24 24"><path d="M2 6h5m4 0h11M2 12h11m4 0h5M2 18h4m4 0h12"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></symbol>
+    <symbol id="shine" viewBox="0 0 24 24"><path d="M10 3q1 9 9 10-8 1-9 9-1-8-9-9 8-1 9-10Zm9-2v7m-3.5-3.5h7"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+  </svg>
+  <div class="sky" aria-hidden="true"><div id="motes"></div></div>
+  <header>
+    <div class="shell nav">
+      <div class="brand"><svg class="icon" aria-hidden="true"><use href="#orbit"/></svg>GamePulse <span>AI</span></div>
+      <span class="version" id="version">Загрузка…</span>
+      <a href="/docs" class="docs" target="_blank" rel="noopener" aria-label="Документация API, в новой вкладке">
+        <svg class="icon" aria-hidden="true"><use href="#book"/></svg>
+        <span><span class="long">Документация </span>API</span>
+        <svg class="icon external" aria-hidden="true"><use href="#out"/></svg>
+      </a>
+      <button type="button" id="monitorOpen" aria-label="Мониторинг" aria-controls="monitor" aria-haspopup="dialog" title="Мониторинг">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 13h5l3-9 4 16 3-10 2 3h3"/></svg>
+        <span>Мониторинг</span>
+      </button>
+      <button type="button" id="gameOpen" aria-controls="lightGame" aria-haspopup="dialog">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h10c3 0 4 4 5 10 .6 4-1.8 5-4 3l-2-2.5H8L6 18c-2.2 2-4.6 1-4-3C3 9 4 5 7 5Z"/><path d="M6 10.4h4m-2-2v4m7-1.3h.1m2.5-2h.1" stroke-width="2"/></svg>
+        Играть
+      </button>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="hero">
+      <div class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#star"/></svg>Прогноз удержания<span></span></div>
+      <h1>Мастерская света</h1>
+      <p>Вернётся ли игрок на второй день?</p>
+    </div>
+    <div class="layout">
+      <form id="form" class="panel">
+        <h2><svg class="icon" aria-hidden="true"><use href="#tune"/></svg>Первые сутки игрока</h2>
+        <div class="fields">
+          <div>
+            <label for="sessions">Сессии</label>
+            <div class="stepper">
+              <input name="sessions_24h" id="sessions" type="number" inputmode="numeric" min="1" max="86400" value="3" required>
+              <button type="button" data-step="-1" aria-label="Сессии · уменьшить">−</button>
+              <button type="button" data-step="1" aria-label="Сессии · увеличить">+</button>
+            </div>
+          </div>
+          <div>
+            <label for="duration">Всего в игре, сек.</label>
+            <div class="stepper">
+              <input name="play_seconds_24h" id="duration" type="number" inputmode="numeric" min="1" max="86400" value="1500" required>
+              <span class="measure" id="minutes"></span>
+              <button type="button" data-step="-60" aria-label="Всего в игре, сек. · уменьшить">−</button>
+              <button type="button" data-step="60" aria-label="Всего в игре, сек. · увеличить">+</button>
+            </div>
+          </div>
+          <div>
+            <label for="firstDuration">Первая сессия, сек.</label>
+            <div class="stepper">
+              <input name="first_session_seconds" id="firstDuration" type="number" inputmode="numeric" min="1" max="86400" value="480" required>
+              <span class="measure" id="firstMinutes"></span>
+              <button type="button" data-step="-60" aria-label="Первая сессия, сек. · уменьшить">−</button>
+              <button type="button" data-step="60" aria-label="Первая сессия, сек. · увеличить">+</button>
+            </div>
+          </div>
+          <div>
+            <label for="idle">Время с последней активности, сек.</label>
+            <div class="stepper">
+              <input name="inactive_seconds" id="idle" type="number" inputmode="numeric" min="0" max="86399" value="28800" required>
+              <span class="measure" id="idleHours"></span>
+              <button type="button" data-step="-3600" aria-label="Время с последней активности, сек. · уменьшить">−</button>
+              <button type="button" data-step="3600" aria-label="Время с последней активности, сек. · увеличить">+</button>
+            </div>
+          </div>
+          <div>
+            <label for="wins">Пройдено уровней</label>
+            <div class="stepper">
+              <input name="levels_completed" id="wins" type="number" inputmode="numeric" min="0" max="10" value="6" required>
+              <span class="measure" id="winCount"></span>
+              <button type="button" data-step="-1" aria-label="Пройдено уровней · уменьшить">−</button>
+              <button type="button" data-step="1" aria-label="Пройдено уровней · увеличить">+</button>
+            </div>
+          </div>
+          <div>
+            <label for="losses">Количество поражений</label>
+            <div class="stepper">
+              <input name="losses" id="losses" type="number" inputmode="numeric" min="0" max="86400" value="4" required>
+              <button type="button" data-step="-1" aria-label="Количество поражений · уменьшить">−</button>
+              <button type="button" data-step="1" aria-label="Количество поражений · увеличить">+</button>
+            </div>
+          </div>
+          <div>
+            <label for="unfinished">Прервано попыток</label>
+            <div class="stepper">
+              <input name="unfinished_attempts" id="unfinished" type="number" inputmode="numeric" min="0" max="86400" value="1" required>
+              <button type="button" data-step="-1" aria-label="Прервано попыток · уменьшить">−</button>
+              <button type="button" data-step="1" aria-label="Прервано попыток · увеличить">+</button>
+            </div>
+          </div>
+          <div>
+            <label for="hints">Попытки с подсказкой</label>
+            <div class="stepper">
+              <input name="hints_used" id="hints" type="number" inputmode="numeric" min="0" max="86400" value="2" required>
+              <button type="button" data-step="-1" aria-label="Попытки с подсказкой · уменьшить">−</button>
+              <button type="button" data-step="1" aria-label="Попытки с подсказкой · увеличить">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="completion" role="group" aria-labelledby="invited">
+          <span id="invited">Пришёл по приглашению друга</span>
+          <div class="toggle">
+            <label><input type="radio" name="invited_by_friend" value="1" checked><span>Да</span></label>
+            <label><input type="radio" name="invited_by_friend" value="0"><span>Нет</span></label>
+          </div>
+        </div>
+        <div class="completion" role="group" aria-labelledby="purchase">
+          <span id="purchase">Купил дополнительные ходы</span>
+          <div class="toggle">
+            <label><input type="radio" name="bought_moves" value="1" checked><span>Да</span></label>
+            <label><input type="radio" name="bought_moves" value="0"><span>Нет</span></label>
+          </div>
+        </div>
+        <p id="validation" role="alert" hidden></p>
+        <button class="calculate" type="submit"><svg class="icon" aria-hidden="true"><use href="#shine"/></svg><span>Рассчитать прогноз</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+      </form>
+      <section id="forecast" class="panel" aria-labelledby="heading">
+        <h2 id="heading"><svg class="icon" aria-hidden="true"><use href="#orbit"/></svg>Вероятность возврата <small>D1</small></h2>
+        <div class="reading" aria-live="polite" aria-atomic="true">
+          <div class="instrument">
+            <svg id="dial" aria-hidden="true" viewBox="0 0 360 208">
+              <defs>
+                <linearGradient id="ray" x1="0%" y1="58%" x2="100%" y2="0%">
+                  <stop stop-color="#c98941"/><stop offset=".55" stop-color="#ffcc76"/><stop offset="1" stop-color="#fff3b9"/>
+                </linearGradient>
+                <radialGradient id="halo"><stop stop-color="#ffdf82" stop-opacity=".6"/><stop offset="1" stop-color="#efab45" stop-opacity="0"/></radialGradient>
+              </defs>
+              <g transform="translate(180 82)" stroke="#e7c589" stroke-width="1" fill="none" stroke-linejoin="round">
+                <path d="m0-17 10 15-10 19-10-19Z" fill="#efc977" fill-opacity=".12"/>
+                <path d="M-10-2h20M0-17-4-2 0 17 4-2Z"/>
+                <path d="M-35 0h18m34 0h18" opacity=".5"/>
+                <circle cx="-20" cy="0" r="1.4" fill="#ebc37d"/><circle cx="20" cy="0" r="1.4" fill="#ebc37d"/>
+              </g>
+              <g id="ticks"></g>
+              <path d="M35 171 A145 145 0 0 1 325 171" fill="none" stroke="#51627f" stroke-opacity=".65"/>
+              <path d="M51 171 A129 129 0 0 1 309 171" stroke="#304364" stroke-width="8" fill="none" stroke-linecap="round"/>
+              <path id="arc" d="M51 171 A129 129 0 0 1 309 171" pathLength="1" stroke="url(#ray)" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1"/>
+              <g id="pointer" visibility="hidden">
+                <circle r="31" fill="url(#halo)"/><path d="M0-17 4-4 14 0 4 4 0 17-4 4-14 0-4-4Z" fill="#fff6d2" stroke="#fdd88d" stroke-width="1"/>
+                <circle r="2.6" fill="#fff"/>
+              </g>
+              <g fill="#adbbd7" text-anchor="middle" font-size="14"><text x="51" y="198">0%</text><text x="309" y="198">100%</text></g>
+              <g stroke="#c9a367" stroke-opacity=".68" fill="none"><path d="M122 191h44m28 0h44m-63 0 5-5 5 5-5 5Z"/></g>
+            </svg>
+            <output id="probability" aria-label="Вероятность возврата">—</output>
+          </div>
+          <p id="message">Рассчитываем прогноз…</p>
+        </div>
+        <button type="button" id="asterOpen" aria-haspopup="dialog" aria-controls="aster" disabled>
+          <img src="/static/aster.webp" width="54" height="54" alt="">
+          <span><strong>Астер</strong>Разобрать прогноз</span>
+          <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+        </button>
+        <details id="details">
+          <summary><svg class="icon" aria-hidden="true"><use href="#code"/></svg>Детали запроса<span id="status"></span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+          <div class="metadata">
+            <div id="trace">POST /predict</div>
+            <div id="request"></div>
+            <div id="run"></div>
+            <button type="button" id="copyId" hidden><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span>Скопировать ID запроса</span></button>
+          </div>
+        </details>
+      </section>
+    </div>
+  </main>
+  <dialog id="aster" aria-labelledby="asterTitle">
+    <div class="aster-card">
+      <button type="button" id="asterClose" aria-label="Закрыть" autofocus>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg>
+      </button>
+      <div class="aster-intro">
+        <img src="/static/aster.webp" width="112" height="112" alt="Совёнок в золотых очках и звёздной мантии">
+        <div>
+          <h2 id="asterTitle">Я Астер</h2>
+          <p>Хранитель мастерской</p>
+        </div>
+      </div>
+      <div id="asterTabs" hidden>
+        <button type="button" aria-pressed="true" data-view="conversation">Диалог</button>
+        <button type="button" aria-pressed="false" data-view="outcomes">Сравнение</button>
+        <button type="button" aria-pressed="false" data-view="boardView">Задачи</button>
+      </div>
+      <section id="conversation" aria-label="Диалог с Астером" hidden>
+        <div id="conversationLog" role="log" aria-live="polite" tabindex="0"></div>
+        <div id="starterQuestions">
+          <button type="button">Почему упал D1 после релиза?</button>
+          <button type="button">А если без приглашения друга?</button>
+          <button type="button">Как работает Baseline?</button>
+        </div>
+        <form id="askAster">
+          <input id="question" aria-label="Вопрос Астеру" maxlength="360" autocomplete="off"
+                 required placeholder="Спроси о прогнозе или релизе…">
+          <button type="submit" aria-label="Отправить вопрос">
+            <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+          </button>
+        </form>
+        <div class="chat-foot"><span>Локально · Qwen3 · Синтетические данные</span>
+          <button type="button" id="clearChat">Новый диалог</button>
+        </div>
+      </section>
+      <section id="boardView" aria-label="Локальная доска задач" hidden>
+        <div id="boardList"></div>
+      </section>
+      <section id="outcomes">
+      <div id="asterGuide">
+        <p>Привет! Заглянем в кристалл? По оценке модели, шанс вернуться на второй день — <strong id="asterChance"></strong>.</p>
+        <p class="aster-note">Допустим, игрок впервые зашёл в пятницу в 18:00. Для D1 засчитаем новый вход с 18:00 субботы до 18:00 воскресенья.</p>
+        <p>Давай сравним два исхода на одном уровне. Игрок исчерпал ходы и попробовал ещё раз. Что изменится в прогнозе, если он победит?</p>
+      </div>
+      <div id="asterResults" hidden>
+        <p>После первого поражения игрок снова исчерпал ходы или прошёл уровень.</p>
+        <p id="asterProfile"></p>
+        <div class="aster-bars">
+          <div>Без победы <strong id="lossChance"></strong></div>
+          <div class="track"><span id="lossBar"></span></div>
+          <div>Победа со второй попытки <strong id="winChance"></strong></div>
+          <div class="track"><span id="winBar"></span></div>
+        </div>
+        <p class="aster-gap">Разница прогнозов <strong id="asterDelta"></strong></p>
+        <p class="aster-note">Модель училась на синтетических данных. Разница в прогнозах не доказывает, что победа влияет на возврат.</p>
+      </div>
+      <p id="asterError" role="alert" hidden>Не удалось сравнить прогнозы. Попробуй ещё раз.</p>
+      <button type="button" id="asterCompare" class="calculate">
+        <svg class="icon" aria-hidden="true"><use href="#shine"/></svg>
+        <span>Сравнить два исхода</span>
+      </button>
+      </section>
+    </div>
+  </dialog>
+  <dialog id="lightGame" aria-labelledby="gameTitle" aria-describedby="gameTip">
+    <div class="game-room">
+      <div class="game-heading">
+        <div>
+          <div id="gameChapter"></div>
+          <h2 id="gameTitle" tabindex="-1" autofocus></h2>
+        </div>
+        <div id="gameProgress" aria-hidden="true"></div>
+        <button type="button" id="gameClose" aria-label="Закрыть игру">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg>
+        </button>
+      </div>
+      <div class="game-layout">
+        <div class="game-stage">
+          <div id="gameBoard" role="group" aria-label="Игровое поле. Поворачивай зеркала нажатием или клавишей пробела.">
+            <svg class="light-map" viewBox="0 0 600 500" aria-hidden="true">
+              <defs>
+                <pattern id="skyGrid" width="100" height="100" patternUnits="userSpaceOnUse">
+                  <path d="M0 100V0H100" fill="none" stroke="#a3cbff" stroke-opacity=".24" stroke-width="1.5"/>
+                  <path fill="#c3ddff" opacity=".45" d="M0 6 2 2 6 0 2-2 0-6-2-2-6 0-2 2Z"/>
+                  <circle cx="50" cy="50" r="2" fill="#afc5f3" opacity=".28"/>
+                </pattern>
+                <radialGradient id="solarGold">
+                  <stop stop-color="white"/><stop offset=".52" stop-color="#fff6bc"/><stop offset="1" stop-color="#ffa72f"/>
+                </radialGradient>
+                <linearGradient id="mirrorSilver" x1="0%" x2="70%" y1="0%" y2="100%">
+                  <stop stop-color="#81b9e4"/><stop offset=".4" stop-color="#e0feff"/><stop offset=".65" stop-color="#71d4ff"/><stop offset="1" stop-color="#5274ce"/>
+                </linearGradient>
+                <linearGradient id="gemLight" x1="0%" x2="80%" y1="0%" y2="100%">
+                  <stop stop-color="#fff"/><stop offset=".36" stop-color="#9ef7ff"/><stop offset="1" stop-color="#7664ed"/>
+                </linearGradient>
+                <g id="gameSun">
+                  <g stroke="#ffd575" fill="none">
+                    <path d="M0-43 9-21 30-30 21-9 43 0 21 9 30 30 9 21 0 43-9 21-30 30-21 9-43 0-21-9-30-30-9-21Z" fill="#ebab4c" stroke-width="2"/>
+                    <circle r="34" opacity=".6"/><circle r="25" fill="#98501b" stroke-width="2"/>
+                    <circle r="20" fill="url(#solarGold)" stroke="#fff2b8" stroke-width="3"/>
+                  </g>
+                </g>
+                <g id="gameGem" stroke="#cffaff" stroke-width="1.8" stroke-linejoin="round">
+                  <path fill="url(#gemLight)" d="M0-42 28-3 0 42-28-3Z"/>
+                  <path fill="#624ed1" d="M-28-3-10 2 0 42Z"/>
+                  <path fill="#b9fbff" d="M0-42-10 2-28-3Z"/>
+                  <path fill="#4f83f1" d="M0-42 10 2 28-3Z"/>
+                  <path fill="#b0ecff" d="M28-3 10 2 0 42Z"/>
+                  <path fill="none" d="M-10 2H10"/>
+                  <path d="M13-36v20M3-26h20" stroke="white" stroke-width="3" stroke-linecap="round"/>
+                </g>
+                <g id="gameStar">
+                  <circle r="34" stroke="currentColor" stroke-width="1.5" fill="none" stroke-dasharray="3 7"/>
+                  <path d="M0-27 8-9 27-8 13 5 17 24 0 14-17 24-13 5-27-8-8-9Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+                </g>
+                <g id="gameMirror">
+                  <circle r="42" fill="#152a4c" stroke="#7594c6" stroke-width="1.8"/>
+                  <circle r="36" fill="#0e1b34" stroke="#58729f"/>
+                  <path stroke="#b5dafe" fill="none" d="M-32 0h5M32 0h-5M0-32v5M0 32v-5"/>
+                  <g stroke="#cffaff" stroke-width="2">
+                    <rect x="-39" y="-7" width="78" height="14" rx="5" fill="url(#mirrorSilver)"/>
+                    <path d="M-34-4h68" stroke="#fff"/>
+                    <rect x="-40" y="-10" width="8" height="20" rx="3" fill="#c58c40" stroke="#ffe6a1"/>
+                    <rect x="32" y="-10" width="8" height="20" rx="3" fill="#c58c40" stroke="#ffe6a1"/>
+                  </g>
+                </g>
+              </defs>
+              <rect width="600" height="500" fill="url(#skyGrid)"/>
+              <g id="lightSparks"></g>
+              <g id="lightMirrors"></g>
+              <g id="lightRay" fill="none" stroke-linejoin="round" stroke-linecap="round">
+                <polyline stroke="#f9a92c" stroke-width="15" opacity=".48"/>
+                <polyline stroke="#ffca55" stroke-width="8"/>
+                <polyline stroke="#ffffcf" stroke-width="3.5"/>
+                <polyline stroke="white" stroke-width="4" stroke-dasharray="5 54"/>
+              </g>
+              <g id="lightGems"></g>
+            </svg>
+            <div id="gameControls"></div>
+          </div>
+        </div>
+        <div class="game-side">
+          <div class="game-stats">
+            <span>Ходы <b id="turns"></b></span>
+            <span id="gameStars">Звёзды <b></b></span>
+            <span id="gameTries">Попытка <b></b></span>
+          </div>
+          <div class="game-wallet">
+            <span>Монеты <b id="coins">30</b></span>
+            <span id="gameSummary">Побед 0 · Поражений 0</span>
+          </div>
+          <div class="game-owl">
+            <img src="/static/aster.webp" alt="" width="55" height="55">
+            <div><strong id="gameSpeaker">Астер</strong>
+              <p id="gameTip" role="status" aria-atomic="true"></p>
+            </div>
+          </div>
+          <button type="button" id="gameBuy" class="calculate" hidden>Купить 3 хода за 10 монет</button>
+          <div class="game-actions">
+            <button type="button" id="gameHint">
+              <svg class="icon" aria-hidden="true"><use href="#shine"/></svg>Подсказка
+            </button>
+            <button type="button" id="gameReset" aria-label="Начать уровень заново" title="Начать уровень заново">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1.4 7M4 4v6h6"/></svg>
+            </button>
+            <button type="button" id="gameNext" class="calculate" hidden></button>
+          </div>
+          <div class="game-export">
+            <button type="button" id="useGame">Перенести партию в расчёт <span aria-hidden="true">→</span></button>
+            <small>Заменит поля формы. Считаем партию единственной сессией за сутки.</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="monitor" aria-labelledby="monitorTitle">
+    <div class="monitor-sheet">
+      <div class="monitor-heading">
+        <h2 id="monitorTitle" tabindex="-1" autofocus>
+          <svg class="icon" aria-hidden="true"><use href="#orbit"/></svg>Мониторинг
+        </h2>
+        <button type="button" id="monitorClose" aria-label="Закрыть мониторинг">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg>
+        </button>
+      </div>
+      <p id="monitorLoading" role="status">Получаю данные…</p>
+      <div id="monitorBody" hidden>
+        <div class="monitor-tabs" role="tablist" aria-label="Разделы мониторинга">
+          <button type="button" role="tab" id="qualityTab" aria-selected="true" aria-controls="qualityPanel">Качество D1</button>
+          <button type="button" role="tab" id="trafficTab" aria-selected="false" aria-controls="trafficPanel" tabindex="-1">Запросы API<span id="trafficWarning" hidden>!</span></button>
+          <button type="button" role="tab" id="modelTab" aria-selected="false" aria-controls="monitorLineage" tabindex="-1">Модель</button>
+        </div>
+        <section id="qualityPanel" role="tabpanel" aria-labelledby="qualityTab">
+          <div class="monitor-verdict" role="status" aria-atomic="true">
+            <img src="/static/aster.webp" width="54" height="54" alt="">
+            <div>
+              <h3 id="scenarioTitle"></h3>
+              <p id="windowLabel"></p>
+            </div>
+          </div>
+          <dl class="quality-values">
+            <div><dt>Ошибка Brier</dt><dd id="currentBrier"></dd></div>
+            <div><dt>Порог выпуска</dt><dd id="monitorLimit"></dd></div>
+          </dl>
+          <div class="monitor-track" aria-hidden="true"><div id="monitorFill"></div><i id="monitorMarker"></i></div>
+          <p id="scenarioNote"></p>
+          <button type="button" id="monitorStep" class="calculate"></button>
+          <details id="qualityDetails">
+            <summary>Как оценить качество<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+            <p>Чем ниже Brier, тем точнее прогноз. Для выпуска ошибка модели должна быть ниже порога и ниже ошибки Baseline.</p>
+            <p>Baseline даёт всем игрокам один прогноз — 38,92%. Это доля возвратов в обучающей выборке. В этом окне Brier для Baseline равен <b id="monitorBaseline"></b>.</p>
+            <p id="qualityPrecision"></p>
+          </details>
+        </section>
+        <section id="trafficPanel" role="tabpanel" aria-labelledby="trafficTab" hidden>
+          <div class="traffic-header">
+            <div>
+              <h3 id="liveState" class="monitor-status"></h3>
+              <p id="trafficTime"></p>
+            </div>
+            <button id="monitorRefresh" type="button" aria-label="Обновить показатели API" title="Обновить показатели API">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1.4 7M4 4v6h6"/></svg>
+            </button>
+          </div>
+          <dl class="monitor-rows">
+            <div><dt>Запросы на прогноз</dt><dd id="monitorRequests"></dd></div>
+            <div><dt>Время ответа p95</dt><dd id="monitorLatency"></dd></div>
+            <div><dt>Ошибки запроса · 4xx</dt><dd id="monitor4xx"></dd></div>
+            <div><dt>Ошибки сервера · 5xx</dt><dd id="monitor5xx"></dd></div>
+          </dl>
+          <p class="monitor-caption" id="trafficCaption"></p>
+        </section>
+        <section id="monitorLineage" role="tabpanel" aria-labelledby="modelTab" tabindex="0" hidden>
+          <h3>Происхождение модели</h3>
+          <dl class="monitor-rows">
+            <div><dt>Модель</dt><dd id="monitorVersion"></dd></div>
+            <div><dt>Приложение</dt><dd id="monitorApp"></dd></div>
+            <div><dt id="testCount"></dt><dd id="testBrier"></dd></div>
+          </dl>
+          <details id="monitorDetail">
+            <summary>Данные MLflow и контрольная сумма<svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+            <dl class="monitor-ids">
+              <dt>Реестр MLflow</dt><dd id="monitorRegistry"></dd>
+              <dt>ID запуска</dt><dd id="monitorRun"></dd>
+              <dt>Источник обучения</dt><dd id="monitorSource"></dd>
+              <dt>SHA-256 модели</dt><dd id="monitorHash"></dd>
+            </dl>
+          </details>
+        </section>
+      </div>
+      <button type="button" id="monitorRetry" class="calculate" hidden>Повторить</button>
+    </div>
+  </dialog>
+</body>
+</html>

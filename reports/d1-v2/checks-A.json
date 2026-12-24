@@ -1,0 +1,86 @@
+[
+  {
+    "id": "case01",
+    "category": "normal",
+    "actual": "probability",
+    "p_d1": 0.22189479639870183,
+    "passed": true
+  },
+  {
+    "id": "case02",
+    "category": "normal",
+    "actual": "probability",
+    "p_d1": 0.5811564053878023,
+    "passed": true
+  },
+  {
+    "id": "case03",
+    "category": "normal",
+    "actual": "probability",
+    "p_d1": 0.4245560214179135,
+    "passed": true
+  },
+  {
+    "id": "case04",
+    "category": "normal",
+    "actual": "probability",
+    "p_d1": 0.24332800811629723,
+    "passed": true
+  },
+  {
+    "id": "case05",
+    "category": "normal",
+    "actual": "probability",
+    "p_d1": 0.6677332411418794,
+    "passed": true
+  },
+  {
+    "id": "case06",
+    "category": "normal",
+    "actual": "probability",
+    "p_d1": 0.4837805036835867,
+    "passed": true
+  },
+  {
+    "id": "case07",
+    "category": "boundary",
+    "actual": "probability",
+    "p_d1": 0.21322835753096897,
+    "passed": true
+  },
+  {
+    "id": "case08",
+    "category": "boundary",
+    "actual": "probability",
+    "p_d1": 0.7639461617442637,
+    "passed": true
+  },
+  {
+    "id": "case09",
+    "category": "boundary",
+    "actual": "probability",
+    "p_d1": 1.0,
+    "passed": true
+  },
+  {
+    "id": "case10",
+    "category": "invalid",
+    "actual": "reject",
+    "p_d1": null,
+    "passed": true
+  },
+  {
+    "id": "case11",
+    "category": "invalid",
+    "actual": "reject",
+    "p_d1": null,
+    "passed": true
+  },
+  {
+    "id": "case12",
+    "category": "invalid",
+    "actual": "reject",
+    "p_d1": null,
+    "passed": true
+  }
+]

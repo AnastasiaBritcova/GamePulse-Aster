@@ -1,0 +1,83 @@
+#aster.connected {
+  width: min(590px, 95vw);
+  background: radial-gradient(ellipse at 12% 0, #293f66, transparent 52%), #111d35;
+  border-color: #65718a;
+}
+#aster.connected .aster-card { padding: 22px 24px 16px }
+#aster.connected .aster-intro { gap: 16px; margin-bottom: 18px }
+#aster.connected .aster-intro img { width: 62px; height: 62px }
+#aster.connected .aster-intro p { font-size: 13px }
+#aster.connected #asterTitle { font-size: 28px }
+#asterTabs { display: flex; gap: 24px; border-bottom: 1px solid #809ac444; margin-bottom: 14px }
+#asterTabs button { padding: 0 0 10px; border-bottom: 2px solid transparent; color: var(--mist); font-size: 14px }
+#asterTabs button[aria-pressed=true] { color: var(--gold); border-color: var(--gold) }
+#asterTabs button:hover, #clearChat:hover { color: white }
+#conversationLog, #boardList {
+  overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #496086 transparent;
+  min-height: 138px; max-height: min(410px, 43dvh); padding: 0 6px 2px 0;
+  display: flex; flex-direction: column; gap: 14px; outline-offset: 2px;
+}
+#boardList { min-height: 245px; max-height: 56dvh; padding-bottom: 8px }
+.utterance {
+  max-width: 96%; align-self: start; white-space: pre-line; overflow-wrap: anywhere;
+  color: #e3eaf9; font-size: 15px; line-height: 1.46; padding: 0 0 0 2px;
+}
+.utterance.visitor { align-self: end; border-radius: 14px 14px 3px; padding: 9px 14px; background: #2f4770; color: #f5f8ff }
+.utterance.wait { color: #f3cf8b }
+.utterance.problem { color: #ffbba7 }
+#conversationLog details { padding: 0; border: 0; margin-top: 8px; font-size: 12px; color: var(--mist) }
+#conversationLog summary { display: inline-flex; font-size: 12px; color: #93c7dc }
+#conversationLog summary::before { content: '›'; font-size: 16px; line-height: 1 }
+#conversationLog details[open] summary::before { transform: rotate(90deg) }
+#conversationLog details div { padding: 5px 0 0 14px }
+#conversationLog .evidence summary { color: #f1d398; font-size: 13px }
+#conversationLog .evidence div {
+  margin: 6px 0; padding: 8px 12px; border-left: 2px solid #e4c18088;
+  color: #dfe8fc; background: #23395880; font-size: 14px; line-height: 1.5;
+}
+#conversationLog .handbook { margin-top: 6px; white-space: normal }
+#conversationLog .handbook details { margin: 0; border-bottom: 1px solid #809ac42e }
+#conversationLog .handbook summary {
+  display: flex; gap: 6px; padding: 6px 2px; align-items: baseline;
+  color: #e2ebfd; font-size: 14px; line-height: 1.3; cursor: pointer;
+}
+#conversationLog .handbook summary:hover, #conversationLog .handbook details[open] summary { color: var(--gold) }
+#conversationLog .handbook details div { font-size: 14px; line-height: 1.45; padding: 1px 6px 10px 16px }
+#conversationLog small { display: block; margin-top: 7px; color: #9acdcf; font-size: 12px }
+#starterQuestions, .issue-controls { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 13px }
+#starterQuestions button, .issue-controls button, .propose-issue {
+  color: #f6d599; padding: 7px 11px; font-size: 13px; line-height: 1.3; text-align: left;
+  border: 1px solid #caaa6757; border-radius: 18px; background: #efc37409;
+}
+.propose-issue { margin-top: 8px }
+#starterQuestions button:hover, .propose-issue:hover { background: #f5c8791c; border-color: var(--gold) }
+#askAster {
+  margin: 14px 0 10px; display: flex; align-items: center; gap: 4px;
+  background: #091327; border: 1px solid #526588; padding: 5px; border-radius: 15px;
+}
+#askAster:focus-within { border-color: #e7c17a }
+#askAster input { height: 36px; font-weight: 400; font-size: 15px; padding-left: 9px }
+#askAster input::placeholder { color: #9baec9 }
+#askAster button, .issue-controls button:first-child { color: #221707; background: #f3ce89; font-weight: 600 }
+#askAster button { width: 36px; height: 36px; flex: none; border-radius: 11px }
+.chat-foot { display: flex; align-items: center; gap: 8px; justify-content: space-between; font-size: 12px; color: var(--quiet) }
+#clearChat { flex: none; color: var(--mist); font-size: 13px; padding: 4px 0 }
+.issue { padding: 14px; border-radius: 13px; background: #223656; font-size: 14px; line-height: 1.48 }
+#conversationLog .issue { margin-top: 9px }
+.issue h3 { margin: 0 0 8px; color: var(--gold); font-size: 15px }
+#aster .issue small { display: block; margin-top: 8px; color: #aec4df }
+#aster .issue-controls button { border-radius: 9px }
+#boardList .empty { font-size: 15px; color: var(--mist); margin: 34px 8px; text-align: center }
+#boardList .empty h3 { font: 23px var(--serif); color: var(--gold); margin-bottom: 8px }
+@media(max-width: 560px), (max-height: 660px) {
+  #aster.connected .aster-card { padding: 16px 14px 12px }
+  #aster.connected .aster-intro { margin-bottom: 13px; gap: 11px }
+  #aster.connected .aster-intro img { width: 44px; height: 44px }
+  #aster.connected #asterTitle { font-size: 23px }
+  #asterTabs { gap: 18px; margin-bottom: 12px }
+  #conversationLog { min-height: 100px; max-height: 38dvh }
+  .utterance { font-size: 14px }
+  .chat-foot { font-size: 11px }
+  #askAster input { font-size: 16px }
+  #starterQuestions button { font-size: 12px }
+}

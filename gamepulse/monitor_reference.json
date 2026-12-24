@@ -1,0 +1,8 @@
+{
+  "seed": 42,
+  "data_sha256": "0fc5cb96a2daff39e6b29a94a0acacabea79f610525aeabd5cba8761b8733c84",
+  "brier_limit": 0.22963254646657513,
+  "constant_probability": 0.389249584780311,
+  "training_git_ref": "refs/tags/v2.0.0",
+  "test_brier": 0.18164511128615546
+}

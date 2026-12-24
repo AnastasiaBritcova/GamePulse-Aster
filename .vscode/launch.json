@@ -1,0 +1,140 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "GamePulse AI · Астер",
+            "type": "debugpy",
+            "request": "launch",
+            "python": "${workspaceFolder}/.venv/bin/python",
+            "module": "uvicorn",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "args": [
+                "aster.web:app",
+                "--host",
+                "127.0.0.1",
+                "--port",
+                "8042",
+                "--no-access-log"
+            ]
+        },
+        {
+            "name": "GamePulse AI · Допуск модели к выпуску",
+            "type": "debugpy",
+            "request": "launch",
+            "python": "${workspaceFolder}/.venv/bin/python",
+            "module": "scripts.check_gate",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "args": []
+        },
+        {
+            "name": "GamePulse AI · Проверить выпуск и откат",
+            "type": "debugpy",
+            "request": "launch",
+            "python": "${workspaceFolder}/.venv/bin/python",
+            "module": "scripts.check_release",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "args": []
+        },
+        {
+            "name": "GamePulse AI · 15 метрик до и после релиза",
+            "type": "debugpy",
+            "request": "launch",
+            "python": "${workspaceFolder}/.venv/bin/python",
+            "module": "gamepulse",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "args": [
+                "--scenario"
+            ]
+        },
+        {
+            "name": "GamePulse AI · Уровень 4 для сравнения",
+            "type": "debugpy",
+            "request": "launch",
+            "python": "${workspaceFolder}/.venv/bin/python",
+            "module": "gamepulse",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "args": [
+                "--scenario",
+                "--level",
+                "4"
+            ]
+        },
+        {
+            "name": "GamePulse AI · Генерация 10 000 игроков",
+            "type": "debugpy",
+            "request": "launch",
+            "python": "${workspaceFolder}/.venv/bin/python",
+            "module": "gamepulse.generate",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "args": []
+        },
+        {
+            "name": "GamePulse AI · Проверка на 10 игроках",
+            "type": "debugpy",
+            "request": "launch",
+            "python": "${workspaceFolder}/.venv/bin/python",
+            "module": "gamepulse",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "args": [
+                "--level",
+                "5"
+            ]
+        },
+        {
+            "name": "GamePulse AI · Сравнить модели D1",
+            "type": "debugpy",
+            "request": "launch",
+            "python": "${workspaceFolder}/.venv/bin/python",
+            "module": "gamepulse.train",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "args": [
+                "validate",
+                "--batch",
+                "${input:batchId}"
+            ]
+        },
+        {
+            "name": "GamePulse AI · Проверить победителя D1",
+            "type": "debugpy",
+            "request": "launch",
+            "python": "${workspaceFolder}/.venv/bin/python",
+            "module": "gamepulse.train",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "args": [
+                "finalize",
+                "--batch",
+                "${input:batchId}"
+            ]
+        },
+        {
+            "name": "GamePulse AI · Airflow · выпуск, блокировка и повтор",
+            "type": "debugpy",
+            "request": "launch",
+            "python": "${workspaceFolder}/.venv/bin/python",
+            "program": "${workspaceFolder}/scripts/run_airflow.py",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "args": [
+                "demo"
+            ],
+            "subProcess": false
+        }
+    ],
+    "inputs": [
+        {
+            "id": "batchId",
+            "type": "promptString",
+            "description": "Имя повтора, одинаковое на обоих шагах",
+            "default": "repeat1"
+        }
+    ]
+}

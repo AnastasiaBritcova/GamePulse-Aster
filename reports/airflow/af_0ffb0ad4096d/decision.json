@@ -1,0 +1,20 @@
+{
+  "scenario": "constant",
+  "passed": false,
+  "limit": 0.22963254646657513,
+  "reason": "Brier достиг порога выпуска или значения Brier для Baseline",
+  "result": {
+    "brier": 0.2328158927956534,
+    "constant_brier": 0.2328158927956534,
+    "roc_auc": 0.5,
+    "mean_probability": 0.389249584780311,
+    "observed_d1": 0.36704446381865735,
+    "n": 1147,
+    "selected": "Baseline",
+    "run_id": "fd3f3b8ee7aa45158ed4de41d1677c8c",
+    "selection_sha256": "d5d69689f912388cb37195a775ba8fa83b80c0f71cbe163e190df15d0150bff1",
+    "passed": false,
+    "control": true
+  },
+  "test_sha256": "3fc97a8ebddf92ecf8505838e02fd4ef7d8e42d96f1393ba9d0dd0d3d09f07ac"
+}

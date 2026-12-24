@@ -1,0 +1,10 @@
+{
+  "request_id": "be90442c317643baab08c0165d43518d",
+  "case": "case02",
+  "run_id": "e1a75dc907d94b47ab205ed13aedb4e8",
+  "model": "models:/GamePulse-D1-retention/3",
+  "status": "ok",
+  "n_features": 10,
+  "elapsed_ms": 0.493,
+  "p_d1": 0.6912339444441269
+}

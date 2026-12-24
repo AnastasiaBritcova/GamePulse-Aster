@@ -1,0 +1,177 @@
+/* The miniature observatory lives in its own native dialog. */
+#gameOpen {
+  color: #ffde9e; border-radius: 24px; padding: 8px 17px; gap: 8px;
+  font-size: 14px; font-weight: 600; background: linear-gradient(120deg, #62452c96, #42374478);
+  border: 1px solid #cda764b5; box-shadow: inset 0 1px 0 #fff0c224;
+}
+#gameOpen:hover { color: #fff4cd; border-color: var(--gold); box-shadow: 0 0 16px #ffc35a42 }
+#gameOpen .icon { width: 21px; height: 21px }
+#lightGame {
+  width: min(868px, 96vw); max-width: 96vw; max-height: 96dvh; color: var(--ink); padding: 0;
+  border: 1px solid #a08a64; border-radius: 24px; box-shadow: 0 25px 95px #010619cf;
+  background: #101b33; overscroll-behavior: contain;
+}
+#lightGame::backdrop { background: #030817d9; backdrop-filter: blur(6px) }
+body:has(#lightGame[open]) { overflow: hidden }
+.game-room {
+  background: linear-gradient(180deg,#09152aad,#0d1931ed 50%,#0f1930),
+    linear-gradient(90deg,#09162dd9,transparent 90%), url("workshop.webp") 79% top / auto 100% no-repeat;
+  border-radius: inherit; padding: 25px 28px 30px;
+}
+.game-heading, #gameProgress, .game-layout, .game-owl, .game-stats, .game-actions { display: flex; align-items: center }
+.game-heading { margin-bottom: 20px; gap: 22px }
+#gameChapter { color: var(--gold); text-transform: uppercase; letter-spacing: 2px; font-size: 11px; font-weight: 600 }
+#gameTitle { font: 34px/1.1 var(--serif); margin-top: 5px; color: #fff1d0; outline: none; text-shadow: 0 2px 6px #060d21 }
+#gameProgress { gap: 13px; margin-left: auto; padding: 12px }
+#gameProgress i {
+  background: #132039; width: 13px; height: 13px; border: 1px solid #96a2b4; transform: rotate(45deg);
+  box-shadow: 2px 2px 5px #111928; border-radius: 2px;
+}
+#gameProgress .passed { border-color: #ffdda2; background: linear-gradient(145deg, #fffad6, #f4a937); box-shadow: 0 0 9px #ffcc6182 }
+#gameProgress .current { background: #3b3540; outline: 1px solid #f8d49491; outline-offset: 3px; border: 2px solid #f8d494 }
+#gameClose { width: 38px; height: 38px; border-radius: 50%; flex: none; background: #0e1930a1; color: #e4e9f8; border: 1px solid #b3ccf154 }
+#gameClose:hover { background: #324569 }
+.game-layout { gap: 26px; align-items: stretch }
+.game-stage { width: 60%; padding: 5px; border-radius: 20px; border: 1px solid #bc995c;
+  background: linear-gradient(150deg, #826d54, #1c2b45 20%, #283254 72%, #665339);
+  box-shadow: 0 10px 34px #0208188f, inset 0 1px #fff2ad45; }
+#gameBoard {
+  position: relative; width: 100%; aspect-ratio: 6 / 5; border-radius: 15px; overflow: hidden; isolation: isolate;
+  background: radial-gradient(ellipse at 18% 82%, #224a7094, transparent 55%),
+    radial-gradient(ellipse at 89% 12%, #49296969, transparent 65%),
+    linear-gradient(125deg, #0a1832, #0b152b);
+  box-shadow: inset 0 0 0 1px #91b0d54d, inset 0 0 24px #020a1e85;
+}
+.light-map, #gameControls { position: absolute; inset: 0; width: 100%; height: 100% }
+.light-map { pointer-events: none }
+#lightRay polyline:first-child { filter: blur(7px) }
+#lightRay polyline:last-child { animation: photon 1.8s linear infinite }
+@keyframes photon { to { stroke-dashoffset: -118 } }
+#lightMirrors use { transition: transform .24s ease-out }
+#lightMirrors .lit { filter: drop-shadow(0 0 7px #ffd16a85) }
+#lightGems > g:first-child { filter: drop-shadow(0 0 13px #ffb640) }
+#lightGems > g:nth-child(2) { filter: drop-shadow(0 0 12px #5ddcffa6) }
+#lightGems > g:nth-child(n+3) { color: #f8cd7d; fill: #433946 }
+#lightGems > g.lit { color: #ffedae; fill: url(#solarGold); filter: drop-shadow(0 0 11px #ffd44f) }
+#lightGems > g:nth-child(2).lit { filter: drop-shadow(0 0 15px #fff27b) brightness(1.38); animation: ignite 1s ease-out 2 }
+@keyframes ignite { 50% { filter: drop-shadow(0 0 24px #fff27b) brightness(2) } }
+#gameControls button {
+  position: absolute; margin: 0; width: 16.666667%; height: 20%; translate: -50% -50%;
+  border-radius: 50%; touch-action: manipulation; outline-offset: -3px;
+}
+#gameControls button:active:not(:disabled) { transform: none }
+#gameControls button:focus-visible, #gameControls button.suggested {
+  outline: 2px solid #ffdf9c; box-shadow: inset 0 0 18px #ffcb6f6e; background: #ffbc4314;
+}
+#gameControls button.suggested { animation: guidance 1s ease-in-out infinite alternate }
+@keyframes guidance { to { box-shadow: inset 0 0 30px #ffc85a97, 0 0 13px #f9bc4ec2 } }
+@media (hover: hover) {
+  #gameControls button:enabled:hover { background: #8be8ff20; box-shadow: inset 0 0 0 2px #bfe9ff99 }
+}
+.game-side { display: flex; flex-direction: column; flex: 1; gap: 18px; justify-content: space-between; min-width: 0 }
+.game-stats {
+  font-size: 13px; color: #c9d6f0; gap: 10px; padding: 15px 12px; background: #091326b8;
+  border: 1px solid #52668791; border-radius: 15px; font-variant-numeric: tabular-nums;
+}
+.game-stats span { flex: 1; text-align: center }
+.game-stats span:not(:first-child) { border-left: 1px solid #9bb6ef42 }
+.game-stats b { display: block; color: #ffe3a7; font: 23px/1.15 var(--serif); margin-top: 4px }
+.game-owl { flex-direction: column; gap: 12px; text-align: center; padding: 0 6px }
+.game-owl img { flex: none; width: 84px; height: 84px; border: 1px solid #fad996; border-radius: 50%;
+  box-shadow: 0 0 0 4px #13203b, 0 0 0 5px #f7c67669, 0 0 26px #7093f155; }
+#gameSpeaker { display: block; font: 24px/1.2 var(--serif); color: #ffdc9a; margin-bottom: 5px }
+#gameTip { color: #dae5f8; font-size: 15px; line-height: 1.48; text-wrap: pretty }
+.game-actions { gap: 10px }
+.game-actions button { height: 46px; font-size: 15px; font-weight: 550; gap: 8px; border-radius: 12px }
+.game-actions button:not(.calculate) { background: #263754; color: var(--ink); border: 1px solid #577095 }
+.game-actions button:enabled:not(.calculate):hover { border-color: #dbbe86; color: var(--gold) }
+#gameHint, #gameNext { flex: 1; margin: 0; min-height: 0 }
+#gameHint .icon { color: var(--gold) }
+#gameReset { width: 48px; flex: none }
+#lightGame:is([data-phase="done"],[data-phase="won"]) .game-stage {
+  border-color: #ffe0a1; box-shadow: 0 0 26px #ffbe4f42;
+}
+@media (max-width: 855px) {
+  .game-room { padding: 19px }
+  .game-layout { gap: 18px }
+  .game-stage { width: 58%; align-self: center }
+  .game-stats { padding: 9px 6px; gap: 4px }
+  .game-side { gap: 12px }
+  .game-owl img { width: 64px; height: 64px }
+  #gameTip { font-size: 14px }
+}
+@media (max-width: 705px) {
+  #lightGame { width: min(96vw, 514px); border-radius: 20px }
+  .game-room { padding: 18px 15px 15px; background-size: auto 450px }
+  .game-heading { gap: 9px; margin-bottom: 13px }
+  .game-heading > div:first-child { margin-right: auto }
+  #gameProgress { gap: 9px; padding: 6px }
+  #gameProgress i { width: 9px; height: 9px }
+  #gameTitle { font-size: clamp(21px,5.9vw,28px) }
+  #gameChapter { font-size: 10px; letter-spacing: 1.25px }
+  .game-layout { flex-direction: column; gap: 10px }
+  .game-stage { width: 100%; padding: 3px; border-radius: 17px }
+  .game-side { gap: 12px }
+  .game-stats { padding: 9px 0; font-size: 12px; border-radius: 10px }
+  .game-stats b { display: inline; font-family: inherit; font-size: 13px; line-height: 1.3; font-weight: 600; margin-left: 3px; white-space: nowrap }
+  .game-owl { flex-direction: row; text-align: left; gap: 15px; min-height: 78px }
+  .game-owl img { width: 55px; height: 55px }
+  #gameSpeaker { font-size: 19px; margin-bottom: 3px }
+  #gameTip { font-size: 14px; line-height: 1.35 }
+  .game-actions button { height: 43px }
+}
+@media (max-width: 625px) {
+  #gameOpen { padding: 6px 10px; font-size: 13px; gap: 6px }
+  #gameOpen .icon { width: 18px; height: 18px }
+  .nav { gap: 9px }
+  .docs { padding-left: 9px }
+}
+@media (max-width: 460px) {
+  .nav .version { display: none }
+  #gameProgress { display: none }
+}
+@media (max-width: 370px) {
+  .nav { gap: 7px }
+  .docs { padding-left: 6px; font-size: 12px }
+  #gameOpen { gap: 4px; padding: 5px 8px }
+  .game-room { padding: 13px 10px }
+  .game-owl img { width: 44px; height: 44px }
+  #gameTip { font-size: 13px }
+  #gameClose { width: 33px; height: 33px }
+  .game-stats span { display: flex; flex-direction: column; justify-content: center }
+  .game-stats { padding: 4px 0 }
+  .game-stats b { margin: 1px 0 0 }
+}
+@media (prefers-reduced-motion: reduce) {
+  #gameControls button, #lightMirrors use, #lightRay polyline, #lightGems > g { animation: none !important; transition: none !important }
+}
+
+.game-wallet { display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  color: var(--mist); font-size: 13px; flex-wrap: wrap }
+.game-wallet > span:first-child { color: var(--gold); font-weight: 500 }
+.game-wallet b { border-radius: 15px; padding: 2px 8px; margin-left: 2px;
+  background: #fbd08020; font-variant-numeric: tabular-nums }
+#gameBuy { margin: 0; min-height: 44px; font-size: 15px }
+#lightGame[data-phase="lost"] #gameNext { background: #213358; color: var(--ink);
+  border: 1px solid #577095; box-shadow: none }
+#lightGame[data-phase="lost"] .game-side { gap: 12px }
+#lightGame [hidden] { display: none !important }
+@media (max-width: 740px) {
+  #gameProgress { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px }
+}
+@media (max-width: 490px) {
+  #gameProgress { display: none }
+  .game-wallet { padding: 0 3px }
+}
+
+.game-export { text-align: center }
+#useGame { margin: 0 auto; gap: 8px; color: var(--gold); font-size: 14px; font-weight: 550;
+  min-height: 30px; text-decoration: underline; text-decoration-color: #edc48370; text-underline-offset: 4px }
+#useGame:hover { text-decoration-color: currentColor }
+.game-export small { display: block; margin-top: 2px; font-size: 12px; line-height: 1.35;
+  text-wrap: balance; color: var(--mist) }
+@media (min-width: 706px) {
+  .game-side { gap: 12px }
+  .game-owl img { width: 68px; height: 68px }
+  #lightGame[data-phase="lost"] .game-owl img { display: none }
+}

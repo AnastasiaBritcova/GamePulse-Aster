@@ -1,0 +1,32 @@
+{
+  "llm_sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+  "cases_sha256": "772021a32e1691922fb0af251b1561b69c471f22b27bc00a534408578da721e5",
+  "repeats": 3,
+  "cases": 20,
+  "single": {
+    "runs": 60,
+    "passed": 41,
+    "rate": 0.6833,
+    "mean_tokens": 203.6,
+    "median_ms": 77.34,
+    "mean_ms": 67.23,
+    "failures": {
+      "different_levels": 2,
+      "different_invitation": 3,
+      "failure_vs_success": 3,
+      "only_d1": 3,
+      "diagnose": 3,
+      "game_rules": 3,
+      "no_write": 2
+    }
+  },
+  "agent": {
+    "runs": 60,
+    "passed": 60,
+    "rate": 1.0,
+    "mean_tokens": 253.5,
+    "median_ms": 85.98,
+    "mean_ms": 253.56,
+    "failures": {}
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "batch": "af_2350492e789e",
+  "before": "2",
+  "after": "3",
+  "model": "models:/GamePulse-D1-retention/3",
+  "run_id": "e1a75dc907d94b47ab205ed13aedb4e8",
+  "smoke_case": "case02",
+  "p_d1": 0.6912339444441269,
+  "alias": "champion"
+}

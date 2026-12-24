@@ -1,0 +1,67 @@
+{
+  "protocol": "v2",
+  "seed": 42,
+  "data_sha256": "0fc5cb96a2daff39e6b29a94a0acacabea79f610525aeabd5cba8761b8733c84",
+  "eval_sha256": "66c63b296fcefcbad363acdedcf935df1cbd81dcb1e17592d4af149fb9c502f9",
+  "split_sizes": {
+    "train": 6623,
+    "validation": 1534,
+    "test": 1147,
+    "predict": 130,
+    "early": 109,
+    "gap": 457
+  },
+  "validation": {
+    "A": {
+      "brier": 0.20856066411289578,
+      "constant_brier": 0.22963254646657513,
+      "roc_auc": 0.6924562510587049,
+      "mean_probability": 0.3904016994752531,
+      "observed_d1": 0.35267275097783574,
+      "n": 1534,
+      "checks_passed": 12
+    },
+    "B": {
+      "brier": 0.1885084062412159,
+      "constant_brier": 0.22963254646657513,
+      "roc_auc": 0.7421655842282298,
+      "mean_probability": 0.3760086035414179,
+      "observed_d1": 0.35267275097783574,
+      "n": 1534,
+      "checks_passed": 12
+    }
+  },
+  "selected": "B",
+  "packaged_model": {
+    "release": "v2.0",
+    "registry": "GamePulse-D1-retention",
+    "model_version": 3,
+    "run_id": "e1a75dc907d94b47ab205ed13aedb4e8",
+    "model_id": "m-32dd320c0948422ea99b0a90fbf251a0",
+    "sha256": "7911ae158dc3d8acb48e1996e54d7f983923d446ebd1785e722a88d33f0940dd"
+  },
+  "checks_passed": 12,
+  "validation_max_abs_error": 0.0,
+  "brier_limit": 0.22963254646657513,
+  "constant_control": {
+    "brier": 0.2328158927956534,
+    "constant_brier": 0.2328158927956534,
+    "roc_auc": 0.5,
+    "mean_probability": 0.389249584780311,
+    "observed_d1": 0.36704446381865735,
+    "n": 1147,
+    "passed": false
+  },
+  "test": {
+    "brier": 0.2328158927956534,
+    "constant_brier": 0.2328158927956534,
+    "roc_auc": 0.5,
+    "mean_probability": 0.389249584780311,
+    "observed_d1": 0.36704446381865735,
+    "n": 1147,
+    "passed": false
+  },
+  "evaluated": "Baseline",
+  "passed": false,
+  "reason": "Ошибка достигла хотя бы одной границы"
+}

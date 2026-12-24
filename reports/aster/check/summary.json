@@ -1,0 +1,31 @@
+{
+  "llm_sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+  "cases_sha256": "628bc23bd32174fbeda0849033c6593433584774bcc01f81e0ee3f0f52957bea",
+  "repeats": 3,
+  "cases": 20,
+  "single": {
+    "runs": 60,
+    "passed": 42,
+    "rate": 0.7,
+    "mean_tokens": 222.3,
+    "median_ms": 176.86,
+    "mean_ms": 242.79,
+    "failures": {
+      "compare_wins": 3,
+      "compare_flag": 3,
+      "invite_flag": 3,
+      "ret": 3,
+      "purchase": 3,
+      "memory_case": 3
+    }
+  },
+  "agent": {
+    "runs": 60,
+    "passed": 60,
+    "rate": 1.0,
+    "mean_tokens": 236.6,
+    "median_ms": 154.15,
+    "mean_ms": 289.25,
+    "failures": {}
+  }
+}

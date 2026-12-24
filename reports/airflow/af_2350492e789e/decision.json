@@ -1,0 +1,19 @@
+{
+  "scenario": "normal",
+  "passed": true,
+  "limit": 0.22963254646657513,
+  "reason": "Ошибка ниже обеих границ",
+  "result": {
+    "brier": 0.18164511128615546,
+    "constant_brier": 0.2328158927956534,
+    "roc_auc": 0.7715952441713616,
+    "mean_probability": 0.3741625264769506,
+    "observed_d1": 0.36704446381865735,
+    "n": 1147,
+    "selected": "B",
+    "run_id": "e1a75dc907d94b47ab205ed13aedb4e8",
+    "selection_sha256": "e3a07b3c1e5ea31dc08d83bd0247e22cd82a7602cb33721f6f69a85bd7d15570",
+    "passed": true
+  },
+  "test_sha256": "49fe559bfdcd4b6d3d8885f213e3a9bd0a77fc810281ef667ffba223ef926546"
+}
